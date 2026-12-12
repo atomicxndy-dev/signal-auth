@@ -1,59 +1,79 @@
-# SignalAuth
+# Signal Auth
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+A sign-in and sign-up demo built with **Angular 22** and **Angular Signal Forms**. All form state, validation (sync, cross-field and async) and submission run on signals, and a live panel under each form shows those signals update as you type. The page opens with a strip-reveal intro and an animated WebGL "fractal glass" artwork.
 
-## Development server
+There is no backend: a fake in-memory service stands in for the auth API.
 
-To start a local development server, run:
+| Demo account | Email | Password |
+| --- | --- | --- |
+| Sign in | `demo@angular.dev` | `Signals22` |
+| Already taken (to try the async check) | `taken@angular.dev` | — |
 
-```bash
-ng serve
-```
+## Getting started
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Requires Node.js **22.22.3+** or **24.15+**.
 
 ```bash
-ng generate component component-name
+npm install
+npm start        # ng serve, at http://localhost:4200
+npm run build    # production build into dist/
+npm test         # unit tests with Vitest
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Project structure
 
-```bash
-ng generate --help
+The app follows Angular's `core` / `features` / `shared` layout:
+
+```
+src/
+├── main.ts                     bootstraps App
+├── styles.scss                 design tokens and form styles shared by both forms
+└── app/
+    ├── app.component.*         root shell: places the auth page and the first-load overlays
+    ├── app.config.ts           application providers
+    │
+    ├── core/                   app-level pieces, used once
+    │   ├── components/
+    │   │   ├── intro-dialog/   first-visit popup explaining the demo
+    │   │   └── page-reveal/    black strips that reveal the page on load
+    │   ├── constants/
+    │   └── services/
+    │       └── intro-state.service.ts   tells others when the reveal has finished
+    │
+    ├── features/
+    │   └── auth/               everything about signing in and signing up
+    │       ├── auth-page/      the screen: tabs, forms, success state, artwork
+    │       ├── components/
+    │       │   ├── login-form/
+    │       │   └── register-form/
+    │       ├── constants/
+    │       ├── models/         types for each component and the auth service
+    │       ├── services/
+    │       │   └── fake-auth.service.ts   in-memory stand-in for an auth API
+    │       ├── utils/
+    │       │   └── intro-animation.ts     form fade-in after the reveal
+    │       └── validators/
+    │           └── email-rules.ts         email rules shared by both forms
+    │
+    └── shared/                 reusable display parts with no app logic
+        ├── components/
+        │   ├── field-message/      error, pending and hint text under a field
+        │   ├── password-toggle/    show/hide password button
+        │   ├── shader-card/        WebGL artwork (+ fractal-glass.frag.ts shader)
+        │   └── signal-inspector/   live readout of a form's signals
+        ├── constants/
+        └── utils/
+            └── motion.ts           prefers-reduced-motion check
 ```
 
-## Building
+### Conventions
 
-To build the project run:
+- **Where code goes.** `core/` holds things the app uses once at the top level. `features/` holds one folder per business area. `shared/` holds display parts that know nothing about the app; they get everything they need through inputs. `shared/` never imports from `core/` or `features/`.
+- **One folder per component.** Each component has its own `name.component.ts`, `name.component.html` and, when it has styles, `name.component.scss`.
+- **Constants and types.** Constants live in `constants/name.constants.ts` and types in `models/name.model.ts`, inside the area they belong to and named after the component or service that uses them.
+- **Imports.** Use the `@core/*`, `@features/*` and `@shared/*` aliases (set in `tsconfig.json`) to import from another area, and relative paths within the same area.
+- **Components** are standalone, use `OnPush` change detection, and use signal-based `input()`, `output()` and `model()`.
 
-```bash
-ng build
-```
+## Tech
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Angular 22 with Signal Forms, GSAP for the intro animations, WebGL for the artwork, Sass, and Vitest with jsdom for tests.
