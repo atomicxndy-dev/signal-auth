@@ -1,0 +1,19 @@
+<dialog #dialog tabindex="-1" aria-labelledby="intro-title" aria-describedby="intro-text"
+        (click)="onBackdropClick($event)" (cancel)="$event.preventDefault(); close()">
+  <div class="body">
+    <h2 id="intro-title">Everything here runs on signals</h2>
+    <p id="intro-text" class="text">
+      This sign-in and sign-up demo is built with Angular Signal Forms. No reactive forms, no RxJS
+      subscriptions — every piece of form state is a signal.
+    </p>
+    <ul>
+      <li><b>Model</b> — each form's data is a single writable <code>signal()</code>.</li>
+      <li><b>Validation</b> — sync, cross-field and async rules are declared on the form schema.</li>
+      <li><b>UI state</b> — valid, touched, pending and errors are read as signals and update live.</li>
+      <li><b>Derived values</b> — password strength and email availability are <code>computed()</code>.</li>
+      <li><b>Submission</b> — handled by the form itself, with server errors mapped onto fields.</li>
+    </ul>
+    <p class="hint">Watch the <b>Live form signals</b> panel under each form update as you type.</p>
+    <button type="button" class="btn primary" (click)="close()">Explore the demo</button>
+  </div>
+</dialog>

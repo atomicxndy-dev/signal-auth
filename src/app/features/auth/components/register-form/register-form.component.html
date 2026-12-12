@@ -1,0 +1,91 @@
+<form [formRoot]="registerForm" class="stack">
+  <div class="field">
+    <label for="reg-name">Full name</label>
+    <input id="reg-name" autocomplete="name" placeholder="Jane Doe"
+           [formField]="registerForm.fullName"
+           [attr.aria-invalid]="registerForm.fullName().touched() && registerForm.fullName().invalid()"
+           aria-describedby="reg-name-msg" />
+    <app-field-message [field]="registerForm.fullName" id="reg-name-msg" />
+  </div>
+
+  <div class="field">
+    <label for="reg-email">Work email</label>
+    <div class="input-wrap">
+      <input id="reg-email" type="email" autocomplete="email" placeholder="you@company.com"
+             [formField]="registerForm.email"
+             [attr.aria-invalid]="registerForm.email().touched() && registerForm.email().invalid()"
+             aria-describedby="reg-email-msg" />
+      @if (emailAvailable()) { <span class="ok" aria-label="Email is available">✓</span> }
+    </div>
+    <app-field-message [field]="registerForm.email" id="reg-email-msg"
+                       hint="Try taken@angular.dev to see the async validator" />
+  </div>
+
+  <fieldset class="field">
+    <legend>Account type</legend>
+    <div class="segmented">
+      <label><input type="radio" value="personal" [formField]="registerForm.accountType" /><span>Personal</span></label>
+      <label><input type="radio" value="team" [formField]="registerForm.accountType" /><span>Team</span></label>
+    </div>
+  </fieldset>
+
+  @if (!registerForm.company().hidden()) {
+    <div class="field reveal">
+      <label for="reg-company">Team or company name</label>
+      <input id="reg-company" autocomplete="organization" placeholder="Acme Studio"
+             [formField]="registerForm.company"
+             [attr.aria-invalid]="registerForm.company().touched() && registerForm.company().invalid()"
+             aria-describedby="reg-company-msg" />
+      <app-field-message [field]="registerForm.company" id="reg-company-msg" />
+    </div>
+  }
+
+  <div class="field">
+    <label for="reg-password">Password</label>
+    <div class="input-wrap">
+      <input id="reg-password" [type]="showPassword() ? 'text' : 'password'" autocomplete="new-password"
+             [formField]="registerForm.password"
+             [attr.aria-invalid]="registerForm.password().touched() && registerForm.password().invalid()"
+             aria-describedby="reg-password-msg reg-strength" />
+      <app-password-toggle [(visible)]="showPassword" />
+    </div>
+    <div class="meter" id="reg-strength" [attr.data-score]="strength()" aria-live="polite">
+      <span></span><span></span><span></span><span></span>
+      <em>{{ model().password ? strengthLabel() : '8+ characters, a number and an uppercase letter' }}</em>
+    </div>
+    <app-field-message [field]="registerForm.password" id="reg-password-msg" />
+  </div>
+
+  <div class="field">
+    <label for="reg-confirm">Confirm password</label>
+    <div class="input-wrap">
+      <input id="reg-confirm" [type]="showConfirm() ? 'text' : 'password'" autocomplete="new-password"
+             [formField]="registerForm.confirmPassword"
+             [attr.aria-invalid]="registerForm.confirmPassword().touched() && registerForm.confirmPassword().invalid()"
+             aria-describedby="reg-confirm-msg" />
+      <app-password-toggle [(visible)]="showConfirm" />
+    </div>
+    <app-field-message [field]="registerForm.confirmPassword" id="reg-confirm-msg" />
+  </div>
+
+  <div class="field">
+    <label class="check">
+      <input type="checkbox" [formField]="registerForm.terms" aria-describedby="reg-terms-msg" />
+      <span>I agree to the <a class="link" href="#" (click)="$event.preventDefault()">Terms</a> and <a class="link" href="#" (click)="$event.preventDefault()">Privacy Policy</a></span>
+    </label>
+    <app-field-message [field]="registerForm.terms" id="reg-terms-msg" />
+  </div>
+
+  <div class="field">
+    <label class="check">
+      <input type="checkbox" [formField]="registerForm.newsletter" />
+      <span>Subscribe to our newsletter</span>
+    </label>
+  </div>
+
+  <button type="submit" class="btn primary" [disabled]="registerForm().submitting()">
+    @if (registerForm().submitting()) { <span class="spin" aria-hidden="true"></span> Creating account… } @else { Create account }
+  </button>
+</form>
+
+<app-signal-inspector [form]="registerForm" />

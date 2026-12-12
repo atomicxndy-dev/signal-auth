@@ -1,0 +1,39 @@
+.ok {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--success);
+  font-weight: 700;
+}
+
+.reveal { animation: reveal .28s ease-out; }
+
+@keyframes reveal { from { opacity: 0; translate: 0 -6px; } }
+
+.meter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+  align-items: center;
+
+  span {
+    height: 4px;
+    border-radius: 4px;
+    background: var(--line);
+    transition: background .25s;
+  }
+
+  em {
+    grid-column: 1 / -1;
+    font-style: normal;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  &[data-score='1'] span:nth-child(-n + 1) { background: #c0287a; }
+  &[data-score='2'] span:nth-child(-n + 2) { background: #e2541e; }
+  &[data-score='3'] span:nth-child(-n + 3) { background: #f28a10; }
+  &[data-score='4'] span { background: #1f9d6b; }
+}

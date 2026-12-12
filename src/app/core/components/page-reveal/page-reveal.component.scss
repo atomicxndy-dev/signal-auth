@@ -1,0 +1,16 @@
+.reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  overflow: hidden;
+  pointer-events: none;
+
+  // Each strip is its own GPU layer; the script stretches them slightly so they overlap without seams
+  span {
+    flex: 1 1 0;
+    background: #000;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+}

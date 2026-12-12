@@ -1,0 +1,56 @@
+<main class="page" [class.solo]="success()?.kind === 'signed-in'">
+  <section class="panel">
+    <header class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="name">Gradient</span>
+    </header>
+
+    <div class="content">
+      @if (success(); as s) {
+        <div class="done" role="status">
+          <div class="done-badge" aria-hidden="true">✓</div>
+          @if (s.kind === 'signed-in') {
+            <h2>Welcome back, {{ s.name }}</h2>
+            <p>You're signed in. This is where your app would take over.</p>
+            <button type="button" class="btn ghost" (click)="signOut()">Sign out</button>
+          } @else {
+            <h2>Account created</h2>
+            <p>You can now sign in as <b>{{ s.email }}</b>.</p>
+            <button type="button" class="btn primary" (click)="continueToSignIn(s.email)">Continue to sign in</button>
+          }
+        </div>
+      } @else {
+        <h1>{{ mode() === 'login' ? 'Welcome back' : 'Create your account' }}</h1>
+        <p class="lede">
+          @if (mode() === 'login') {
+            Sign in to continue. Validation, async checks and submission all run on Angular Signal Forms.
+          } @else {
+            It takes a minute. Watch the live signals update as you type.
+          }
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Authentication" (keydown)="onTabKey($event)">
+          <button id="tab-login" role="tab" type="button"
+                  [attr.aria-selected]="mode() === 'login'" [attr.tabindex]="mode() === 'login' ? 0 : -1"
+                  aria-controls="auth-panel" (click)="setMode('login')">Sign in</button>
+          <button id="tab-register" role="tab" type="button"
+                  [attr.aria-selected]="mode() === 'register'" [attr.tabindex]="mode() === 'register' ? 0 : -1"
+                  aria-controls="auth-panel" (click)="setMode('register')">Create account</button>
+          <span class="thumb" [class.right]="mode() === 'register'" aria-hidden="true"></span>
+        </div>
+
+        <div id="auth-panel" role="tabpanel" [attr.aria-labelledby]="'tab-' + mode()">
+          @if (mode() === 'login') {
+            <app-login-form [initialEmail]="justRegistered()" (signedIn)="onSignedIn($event)" />
+          } @else {
+            <app-register-form (registered)="onRegistered($event)" />
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  @if (success()?.kind !== 'signed-in') {
+    <app-shader-card class="art" [playing]="revealed()" />
+  }
+</main>

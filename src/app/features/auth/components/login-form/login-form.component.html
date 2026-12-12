@@ -1,0 +1,38 @@
+<form [formRoot]="loginForm" class="stack">
+  <div class="field">
+    <label for="login-email">Email</label>
+    <input id="login-email" type="email" autocomplete="email" placeholder="you@company.com"
+           [formField]="loginForm.email"
+           [attr.aria-invalid]="loginForm.email().touched() && loginForm.email().invalid()"
+           aria-describedby="login-email-msg" />
+    <app-field-message [field]="loginForm.email" id="login-email-msg" />
+  </div>
+
+  <div class="field">
+    <label for="login-password">Password</label>
+    <div class="input-wrap">
+      <input id="login-password" [type]="showPassword() ? 'text' : 'password'" autocomplete="current-password"
+             [formField]="loginForm.password"
+             [attr.aria-invalid]="loginForm.password().touched() && loginForm.password().invalid()"
+             aria-describedby="login-password-msg" />
+      <app-password-toggle [(visible)]="showPassword" />
+    </div>
+    <app-field-message [field]="loginForm.password" id="login-password-msg" />
+  </div>
+
+  <div class="row-between">
+    <label class="check">
+      <input type="checkbox" [formField]="loginForm.remember" />
+      <span>Keep me signed in</span>
+    </label>
+    <a class="link" href="#" (click)="$event.preventDefault()">Forgot password?</a>
+  </div>
+
+  <button type="submit" class="btn primary" [disabled]="loginForm().submitting()">
+    @if (loginForm().submitting()) { <span class="spin" aria-hidden="true"></span> Signing in… } @else { Sign in }
+  </button>
+
+  <p class="demo">Demo account: <b>demo&#64;angular.dev</b> · <b>Signals22</b></p>
+</form>
+
+<app-signal-inspector [form]="loginForm" />

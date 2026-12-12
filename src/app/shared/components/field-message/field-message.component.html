@@ -1,0 +1,7 @@
+@if (error(); as e) {
+  <p class="msg error" [id]="id()" role="alert">{{ e }}</p>
+} @else if (state().pending()) {
+  <p class="msg pending" [id]="id()"><span class="spin" aria-hidden="true"></span>Checking…</p>
+} @else if (hint()) {
+  <p class="msg hint" [id]="id()">{{ hint() }}</p>
+}

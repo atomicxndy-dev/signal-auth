@@ -1,0 +1,11 @@
+<details class="inspector" [open]="open()">
+  <summary>
+    <span class="title">Live form signals</span>
+    <span class="flags">
+      @for (f of flags(); track f.name) {
+        <span class="flag" [class.on]="f.on">{{ f.name }}</span>
+      }
+    </span>
+  </summary>
+  <pre>{{ json() }}</pre>
+</details>

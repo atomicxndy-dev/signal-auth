@@ -1,0 +1,5 @@
+@if (!done()) {
+  <div class="reveal" #overlay aria-hidden="true">
+    @for (i of strips; track i) { <span></span> }
+  </div>
+}
